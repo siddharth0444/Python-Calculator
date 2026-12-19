@@ -1,6 +1,6 @@
 import pytest
 
-from main import calculate, format_number
+from main import calculate, format_number, read_number
 
 
 @pytest.mark.parametrize(
@@ -32,3 +32,9 @@ def test_unknown_operation_is_refused():
 )
 def test_format_number(value, expected):
     assert format_number(value) == expected
+
+
+def test_read_number_asks_until_it_gets_a_number(monkeypatch):
+    answers = iter(["abc", "", "nan", "inf", "3.5"])
+    monkeypatch.setattr("builtins.input", lambda prompt: next(answers))
+    assert read_number("Number: ") == 3.5

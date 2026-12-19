@@ -1,3 +1,6 @@
+import math
+
+
 def calculate(a, b, operation):
     """Return the result of a and b, or raise ValueError if there isn't one."""
     match operation:
@@ -24,9 +27,13 @@ def read_number(prompt):
     """Ask until the user types a number."""
     while True:
         try:
-            return float(input(prompt))
+            number = float(input(prompt))
         except ValueError:
-            print("Please enter a number, such as 12 or 3.5")
+            number = math.nan
+        # float() also accepts the words "nan" and "inf"
+        if math.isfinite(number):
+            return number
+        print("Please enter a number, such as 12 or 3.5")
 
 
 def main():
