@@ -58,7 +58,7 @@ def run_calculation():
     print("  /  division")
     print("  %  remainder")
     print("  ** power")
-    operation = input("Enter operation: ")
+    operation = input("Enter operation: ").strip()
 
     try:
         result = calculate(a, b, operation)
@@ -79,4 +79,7 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except (KeyboardInterrupt, EOFError):
+        print("\nGoodbye!")
