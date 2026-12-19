@@ -24,6 +24,6 @@ try :
         case default :
             print("There was an error")
 
-except Exception as e :
-    print("enter a valid value of a and b")
+except ValueError :
+    print("Please enter whole numbers only")
     
