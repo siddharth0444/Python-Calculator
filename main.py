@@ -15,6 +15,11 @@ def calculate(a, b, operation):
             raise ValueError(f"Unknown operation: {operation}")
 
 
+def format_number(value):
+    """Show 9.0 as 9, and hide rounding noise such as 0.30000000000000004."""
+    return f"{value + 0:.12g}"  # adding 0 turns -0.0 into 0.0
+
+
 def main():
     try:
         a = float(input("Enter first number: "))
@@ -31,7 +36,7 @@ def main():
     operation = input("Enter operation: ")
 
     try:
-        print(f"The result is: {calculate(a, b, operation)}")
+        print(f"The result is: {format_number(calculate(a, b, operation))}")
     except ValueError as error:
         print(error)
 
