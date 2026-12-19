@@ -14,6 +14,10 @@ def calculate(a, b, operation):
             if b == 0:
                 raise ValueError("Division by zero is not allowed")
             return a / b
+        case "%":
+            if b == 0:
+                raise ValueError("Division by zero is not allowed")
+            return a % b
         case "**":
             if a == 0 and b < 0:
                 raise ValueError("Zero cannot have a negative power")
@@ -51,6 +55,7 @@ def main():
     print("  -  subtraction")
     print("  *  multiplication")
     print("  /  division")
+    print("  %  remainder")
     print("  ** power")
     operation = input("Enter operation: ")
 

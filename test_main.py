@@ -10,6 +10,7 @@ from main import calculate, format_number, read_number
         (6, 3, "-", 3),
         (6, 3, "*", 18),
         (6, 3, "/", 2),
+        (7, 3, "%", 1),
         (6, 3, "**", 216),
     ],
 )
@@ -17,9 +18,10 @@ def test_calculate(a, b, operation, expected):
     assert calculate(a, b, operation) == expected
 
 
-def test_division_by_zero_is_refused():
+@pytest.mark.parametrize("operation", ["/", "%"])
+def test_division_by_zero_is_refused(operation):
     with pytest.raises(ValueError, match="Division by zero"):
-        calculate(6, 0, "/")
+        calculate(6, 0, operation)
 
 
 def test_unknown_operation_is_refused():
