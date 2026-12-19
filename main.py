@@ -17,10 +17,10 @@ def calculate(a, b, operation):
 
 def main():
     try:
-        a = int(input("Enter first number: "))
-        b = int(input("Enter second number: "))
+        a = float(input("Enter first number: "))
+        b = float(input("Enter second number: "))
     except ValueError:
-        print("Please enter whole numbers only")
+        print("Please enter numbers only")
         return
 
     print("Which operation do you want to perform?")
