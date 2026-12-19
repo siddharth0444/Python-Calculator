@@ -10,6 +10,7 @@ from main import calculate, format_number, read_number
         (6, 3, "-", 3),
         (6, 3, "*", 18),
         (6, 3, "/", 2),
+        (6, 3, "**", 216),
     ],
 )
 def test_calculate(a, b, operation, expected):
@@ -38,3 +39,9 @@ def test_read_number_asks_until_it_gets_a_number(monkeypatch):
     answers = iter(["abc", "", "nan", "inf", "3.5"])
     monkeypatch.setattr("builtins.input", lambda prompt: next(answers))
     assert read_number("Number: ") == 3.5
+
+
+@pytest.mark.parametrize("a, b", [(0.0, -1.0), (-4.0, 0.5)])
+def test_powers_without_a_real_result_are_refused(a, b):
+    with pytest.raises(ValueError):
+        calculate(a, b, "**")
