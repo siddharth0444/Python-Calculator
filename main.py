@@ -21,8 +21,8 @@ try :
                  print("Division by zero is not allowed")
              else:
                  print(f"The Result is : {a / b}")
-        case default :
-            print("There was an error")
+        case _ :
+            print(f"Unknown operation: {o}")
 
 except ValueError :
     print("Please enter whole numbers only")
