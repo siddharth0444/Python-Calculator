@@ -60,9 +60,14 @@ def main():
     operation = input("Enter operation: ")
 
     try:
-        print(f"The result is: {format_number(calculate(a, b, operation))}")
+        result = calculate(a, b, operation)
+        if math.isinf(result):
+            raise OverflowError
+        print(f"The result is: {format_number(result)}")
     except ValueError as error:
         print(error)
+    except OverflowError:
+        print("The result is too large to show")
 
 
 if __name__ == "__main__":
