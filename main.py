@@ -20,13 +20,18 @@ def format_number(value):
     return f"{value + 0:.12g}"  # adding 0 turns -0.0 into 0.0
 
 
+def read_number(prompt):
+    """Ask until the user types a number."""
+    while True:
+        try:
+            return float(input(prompt))
+        except ValueError:
+            print("Please enter a number, such as 12 or 3.5")
+
+
 def main():
-    try:
-        a = float(input("Enter first number: "))
-        b = float(input("Enter second number: "))
-    except ValueError:
-        print("Please enter numbers only")
-        return
+    a = read_number("Enter first number: ")
+    b = read_number("Enter second number: ")
 
     print("Which operation do you want to perform?")
     print("  +  addition")
