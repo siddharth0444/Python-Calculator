@@ -46,7 +46,8 @@ def read_number(prompt):
         print("Please enter a number, such as 12 or 3.5")
 
 
-def main():
+def run_calculation():
+    """Ask for two numbers and an operation, then print the result."""
     a = read_number("Enter first number: ")
     b = read_number("Enter second number: ")
 
@@ -68,6 +69,13 @@ def main():
         print(error)
     except OverflowError:
         print("The result is too large to show")
+
+
+def main():
+    while True:
+        run_calculation()
+        if input("Press Enter to calculate again, or q to quit: ").strip().lower() == "q":
+            break
 
 
 if __name__ == "__main__":
