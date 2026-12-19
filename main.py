@@ -2,7 +2,7 @@ try :
     a = int(input("Enter first number :"))
     b = int(input("Enter second number :"))
     
-    print("what kind of operation you want to perform.\npress + for addition \npress -  for substraction\npress * for multiplication\npress / for division")
+    print("what kind of operation you want to perform.\npress + for addition \npress -  for subtraction\npress * for multiplication\npress / for division")
     
     o = input("Enter Operation...")
     match o :
