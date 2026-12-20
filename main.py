@@ -60,6 +60,15 @@ def read_number(prompt):
         print("Please enter a number, such as 12 or 3.5")
 
 
+def read_operation():
+    """Ask until the user types one of the operations in the menu."""
+    while True:
+        operation = input("Enter operation: ").strip()
+        if operation in OPERATIONS:
+            return operation
+        print(f"Please enter one of: {'  '.join(OPERATIONS)}")
+
+
 def run_calculation():
     """Ask for two numbers and an operation, then print the result."""
     a = read_number("Enter first number: ")
@@ -68,7 +77,7 @@ def run_calculation():
     print("Which operation do you want to perform?")
     for symbol, name in OPERATIONS.items():
         print(f"  {symbol:2} {name}")
-    operation = input("Enter operation: ").strip()
+    operation = read_operation()
 
     try:
         result = calculate(a, b, operation)
