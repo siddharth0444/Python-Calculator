@@ -92,7 +92,7 @@ def run_calculation():
         result = calculate(a, b, operation)
         if math.isinf(result):
             raise OverflowError
-        print(f"The result is: {format_number(result)}")
+        print(f"{format_number(a)} {operation} {format_number(b)} = {format_number(result)}")
     except ValueError as error:
         print(error)
     except OverflowError:

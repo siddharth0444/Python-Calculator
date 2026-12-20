@@ -32,7 +32,7 @@ Which operation do you want to perform?
   %  remainder
   ** power
 Enter operation: *
-The result is: 22.5
+7.5 * 3 = 22.5
 Press Enter to calculate again, or q to quit: q
 ```
 

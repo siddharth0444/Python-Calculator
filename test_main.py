@@ -64,7 +64,7 @@ def type_in(monkeypatch):
 @pytest.mark.parametrize(
     "answers, expected",
     [
-        (("7.5", "3", "*"), "22.5"),
+        (("7.5", "3", "*"), "7.5 * 3 = 22.5"),
         (("1", "0", "/"), "Division by zero is not allowed"),
         (("10", "999", "**"), "The result is too large to show"),
         (("1e308", "10", "*"), "The result is too large to show"),
