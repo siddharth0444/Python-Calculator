@@ -1,6 +1,6 @@
 import pytest
 
-from main import calculate, format_number, read_number, run_calculation
+from main import OPERATIONS, calculate, format_number, read_number, run_calculation
 
 
 @pytest.mark.parametrize(
@@ -73,3 +73,8 @@ def test_run_calculation_prints_the_result_or_the_problem(type_in, capsys, answe
     type_in(*answers)
     run_calculation()
     assert expected in capsys.readouterr().out
+
+
+@pytest.mark.parametrize("operation", OPERATIONS)
+def test_every_operation_in_the_menu_works(operation):
+    assert isinstance(calculate(6.0, 3.0, operation), float)

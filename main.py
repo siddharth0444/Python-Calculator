@@ -1,5 +1,14 @@
 import math
 
+OPERATIONS = {
+    "+": "addition",
+    "-": "subtraction",
+    "*": "multiplication",
+    "/": "division",
+    "%": "remainder",
+    "**": "power",
+}
+
 
 def calculate(a, b, operation):
     """Return the result of a and b, or raise ValueError if there isn't one."""
@@ -52,12 +61,8 @@ def run_calculation():
     b = read_number("Enter second number: ")
 
     print("Which operation do you want to perform?")
-    print("  +  addition")
-    print("  -  subtraction")
-    print("  *  multiplication")
-    print("  /  division")
-    print("  %  remainder")
-    print("  ** power")
+    for symbol, name in OPERATIONS.items():
+        print(f"  {symbol:2} {name}")
     operation = input("Enter operation: ").strip()
 
     try:
