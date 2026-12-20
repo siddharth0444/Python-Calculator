@@ -6,8 +6,11 @@ My first Python project: a simple command-line calculator, made to practise Pyth
 
 ## 🚀 Features
 
-- Addition, subtraction, multiplication, division, remainder and powers
-- Whole and decimal numbers
+- Addition, subtraction, multiplication, division (with or without the remainder), remainder and powers
+- Whole and decimal numbers, with or without commas
+- `ans` reuses the previous result, and `h` lists the calculations so far
+- Also accepts `x`, `÷` and `^`
+- Works in one line from the terminal, without any prompts
 - Asks again after a typo, and explains results that don't exist, such as division by zero
 - Keeps going until you quit
 
@@ -29,11 +32,18 @@ Which operation do you want to perform?
   -  subtraction
   *  multiplication
   /  division
+  // division without the remainder
   %  remainder
   ** power
 Enter operation: *
 7.5 * 3 = 22.5
-Press Enter to calculate again, or q to quit: q
+Press Enter to calculate again, h for history, or q to quit: q
+```
+
+For a single calculation, put it after the command. Quote the operation, because the terminal gives `*` a meaning of its own:
+
+```bash
+python main.py 7.5 "*" 3
 ```
 
 ## 🧪 Tests
