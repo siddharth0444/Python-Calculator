@@ -1,6 +1,15 @@
 import pytest
 
-from main import OPERATIONS, calculate, format_number, parse_number, read_number, read_operation, run_calculation
+from main import (
+    OPERATIONS,
+    calculate,
+    format_number,
+    main,
+    parse_number,
+    read_number,
+    read_operation,
+    run_calculation,
+)
 
 
 @pytest.mark.parametrize(
@@ -117,3 +126,15 @@ def test_ans_is_refused_before_the_first_result(type_in, capsys):
 def test_a_failed_calculation_keeps_the_previous_result(type_in):
     type_in("1", "0", "/")
     assert run_calculation(21.0) == 21
+
+
+def test_history_lists_the_calculations_in_order(type_in, capsys):
+    type_in("1", "2", "+", "", "ans", "4", "*", "h", "q")
+    main()
+    assert capsys.readouterr().out.endswith("1 + 2 = 3\n3 * 4 = 12\n")
+
+
+def test_history_leaves_out_failed_calculations(type_in, capsys):
+    type_in("1", "0", "/", "h", "q")
+    main()
+    assert "No calculations yet" in capsys.readouterr().out

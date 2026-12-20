@@ -84,10 +84,11 @@ def read_operation():
         print(f"Please enter one of: {'  '.join(OPERATIONS)}")
 
 
-def run_calculation(previous=None):
+def run_calculation(previous=None, history=None):
     """Ask for two numbers and an operation, then print the result.
 
     Return the result, or the previous one if there isn't a new one.
+    A finished calculation is also added to the history list, if there is one.
     """
     a = read_number("Enter first number: ", previous)
     b = read_number("Enter second number: ", previous)
@@ -101,7 +102,10 @@ def run_calculation(previous=None):
         result = calculate(a, b, operation)
         if math.isinf(result):
             raise OverflowError
-        print(f"{format_number(a)} {operation} {format_number(b)} = {format_number(result)}")
+        line = f"{format_number(a)} {operation} {format_number(b)} = {format_number(result)}"
+        print(line)
+        if history is not None:
+            history.append(line)
         return result
     except ValueError as error:
         print(error)
@@ -112,9 +116,12 @@ def run_calculation(previous=None):
 
 def main():
     result = None
+    history = []
     while True:
-        result = run_calculation(result)
-        if input("Press Enter to calculate again, or q to quit: ").strip().lower() == "q":
+        result = run_calculation(result, history)
+        while (choice := input("Press Enter to calculate again, h for history, or q to quit: ").strip().lower()) == "h":
+            print("\n".join(history) or "No calculations yet")
+        if choice == "q":
             break
 
 
