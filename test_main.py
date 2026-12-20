@@ -3,6 +3,7 @@ import pytest
 from main import (
     OPERATIONS,
     calculate,
+    calculate_once,
     format_number,
     main,
     parse_number,
@@ -138,3 +139,26 @@ def test_history_leaves_out_failed_calculations(type_in, capsys):
     type_in("1", "0", "/", "h", "q")
     main()
     assert "No calculations yet" in capsys.readouterr().out
+
+
+@pytest.mark.parametrize(
+    "arguments, expected",
+    [(["7.5", "x", "3"], "22.5"), (["-2", "^", "3"], "-8"), (["1,000", "/", "4"], "250")],
+)
+def test_calculate_once(arguments, expected):
+    assert calculate_once(arguments) == expected
+
+
+@pytest.mark.parametrize(
+    "arguments, message",
+    [
+        (["1", "+"], "Usage"),
+        (["1", "/", "0"], "Division by zero"),
+        (["1", "?", "2"], "Unknown operation"),
+        (["10", "**", "999"], "too large"),
+        (["1e308", "*", "10"], "too large"),
+    ],
+)
+def test_calculate_once_explains_what_is_wrong(arguments, message):
+    with pytest.raises(ValueError, match=message):
+        calculate_once(arguments)

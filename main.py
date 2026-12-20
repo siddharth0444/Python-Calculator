@@ -1,4 +1,5 @@
 import math
+import sys
 
 OPERATIONS = {
     "+": "addition",
@@ -74,11 +75,16 @@ def read_number(prompt, previous=None):
             print("Please enter a number, such as 12 or 3.5")
 
 
+def parse_operation(text):
+    """Tidy up a typed operation, turning other symbols into the ones in the menu."""
+    text = text.strip().lower()
+    return ALIASES.get(text, text)
+
+
 def read_operation():
     """Ask until the user types one of the operations in the menu."""
     while True:
-        operation = input("Enter operation: ").strip().lower()
-        operation = ALIASES.get(operation, operation)
+        operation = parse_operation(input("Enter operation: "))
         if operation in OPERATIONS:
             return operation
         print(f"Please enter one of: {'  '.join(OPERATIONS)}")
@@ -114,6 +120,20 @@ def run_calculation(previous=None, history=None):
     return previous
 
 
+def calculate_once(arguments):
+    """Work out arguments such as ["7.5", "x", "3"]. Return the text to print, or raise ValueError."""
+    if len(arguments) != 3:
+        raise ValueError("Usage: python main.py NUMBER OPERATION NUMBER")
+    a, operation, b = arguments
+    try:
+        result = calculate(parse_number(a), parse_number(b), parse_operation(operation))
+    except OverflowError:
+        result = math.inf
+    if math.isinf(result):
+        raise ValueError("The result is too large to show")
+    return format_number(result)
+
+
 def main():
     result = None
     history = []
@@ -126,6 +146,12 @@ def main():
 
 
 if __name__ == "__main__":
+    if len(sys.argv) > 1:
+        try:
+            print(calculate_once(sys.argv[1:]))
+        except ValueError as error:
+            sys.exit(str(error))  # prints to stderr and ends with status 1
+        sys.exit()
     try:
         main()
     except (KeyboardInterrupt, EOFError):
