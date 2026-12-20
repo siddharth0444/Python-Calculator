@@ -1,6 +1,6 @@
 import pytest
 
-from main import calculate, format_number, read_number
+from main import calculate, format_number, read_number, run_calculation
 
 
 @pytest.mark.parametrize(
@@ -47,3 +47,29 @@ def test_read_number_asks_until_it_gets_a_number(monkeypatch):
 def test_powers_without_a_real_result_are_refused(a, b):
     with pytest.raises(ValueError):
         calculate(a, b, "**")
+
+
+@pytest.fixture
+def type_in(monkeypatch):
+    """Type the given answers into the calculator, one per prompt."""
+
+    def start(*answers):
+        remaining = iter(answers)
+        monkeypatch.setattr("builtins.input", lambda prompt="": next(remaining))
+
+    return start
+
+
+@pytest.mark.parametrize(
+    "answers, expected",
+    [
+        (("7.5", "3", "*"), "22.5"),
+        (("1", "0", "/"), "Division by zero is not allowed"),
+        (("10", "999", "**"), "The result is too large to show"),
+        (("1e308", "10", "*"), "The result is too large to show"),
+    ],
+)
+def test_run_calculation_prints_the_result_or_the_problem(type_in, capsys, answers, expected):
+    type_in(*answers)
+    run_calculation()
+    assert expected in capsys.readouterr().out
