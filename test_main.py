@@ -1,6 +1,6 @@
 import pytest
 
-from main import OPERATIONS, calculate, format_number, read_number, read_operation, run_calculation
+from main import OPERATIONS, calculate, format_number, parse_number, read_number, read_operation, run_calculation
 
 
 @pytest.mark.parametrize(
@@ -90,3 +90,14 @@ def test_read_operation_asks_until_it_gets_one_from_the_menu(type_in):
 def test_read_operation_accepts_other_symbols(type_in, typed, operation):
     type_in(typed)
     assert read_operation() == operation
+
+
+@pytest.mark.parametrize("text, expected", [("1,00,000", 100000), ("1,234.5", 1234.5), (" -7 ", -7)])
+def test_parse_number(text, expected):
+    assert parse_number(text) == expected
+
+
+@pytest.mark.parametrize("text", ["", ",", "abc", "nan", "inf", "1e999"])
+def test_parse_number_refuses_anything_else(text):
+    with pytest.raises(ValueError):
+        parse_number(text)

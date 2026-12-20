@@ -50,17 +50,22 @@ def format_number(value):
     return f"{value + 0:.12g}"  # adding 0 turns -0.0 into 0.0
 
 
+def parse_number(text):
+    """Turn text into a number, or raise ValueError."""
+    number = float(text.replace(",", ""))
+    # float() also accepts the words "nan" and "inf"
+    if not math.isfinite(number):
+        raise ValueError(f"Not a number: {text}")
+    return number
+
+
 def read_number(prompt):
     """Ask until the user types a number."""
     while True:
         try:
-            number = float(input(prompt))
+            return parse_number(input(prompt))
         except ValueError:
-            number = math.nan
-        # float() also accepts the words "nan" and "inf"
-        if math.isfinite(number):
-            return number
-        print("Please enter a number, such as 12 or 3.5")
+            print("Please enter a number, such as 12 or 3.5")
 
 
 def read_operation():
