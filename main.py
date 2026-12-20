@@ -59,11 +59,17 @@ def parse_number(text):
     return number
 
 
-def read_number(prompt):
-    """Ask until the user types a number."""
+def read_number(prompt, previous=None):
+    """Ask until the user types a number, or ans for the previous result."""
     while True:
+        text = input(prompt)
+        if text.strip().lower() == "ans":
+            if previous is not None:
+                return previous
+            print("There is no previous result yet")
+            continue
         try:
-            return parse_number(input(prompt))
+            return parse_number(text)
         except ValueError:
             print("Please enter a number, such as 12 or 3.5")
 
@@ -78,10 +84,13 @@ def read_operation():
         print(f"Please enter one of: {'  '.join(OPERATIONS)}")
 
 
-def run_calculation():
-    """Ask for two numbers and an operation, then print the result."""
-    a = read_number("Enter first number: ")
-    b = read_number("Enter second number: ")
+def run_calculation(previous=None):
+    """Ask for two numbers and an operation, then print the result.
+
+    Return the result, or the previous one if there isn't a new one.
+    """
+    a = read_number("Enter first number: ", previous)
+    b = read_number("Enter second number: ", previous)
 
     print("Which operation do you want to perform?")
     for symbol, name in OPERATIONS.items():
@@ -93,15 +102,18 @@ def run_calculation():
         if math.isinf(result):
             raise OverflowError
         print(f"{format_number(a)} {operation} {format_number(b)} = {format_number(result)}")
+        return result
     except ValueError as error:
         print(error)
     except OverflowError:
         print("The result is too large to show")
+    return previous
 
 
 def main():
+    result = None
     while True:
-        run_calculation()
+        result = run_calculation(result)
         if input("Press Enter to calculate again, or q to quit: ").strip().lower() == "q":
             break
 

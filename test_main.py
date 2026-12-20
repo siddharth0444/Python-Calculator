@@ -101,3 +101,19 @@ def test_parse_number(text, expected):
 def test_parse_number_refuses_anything_else(text):
     with pytest.raises(ValueError):
         parse_number(text)
+
+
+def test_ans_is_the_previous_result(type_in):
+    type_in("ans", "2", "*")
+    assert run_calculation(21.0) == 42
+
+
+def test_ans_is_refused_before_the_first_result(type_in, capsys):
+    type_in("ans", "5")
+    assert read_number("Number: ") == 5
+    assert "no previous result" in capsys.readouterr().out
+
+
+def test_a_failed_calculation_keeps_the_previous_result(type_in):
+    type_in("1", "0", "/")
+    assert run_calculation(21.0) == 21
