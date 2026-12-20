@@ -10,6 +10,9 @@ OPERATIONS = {
     "**": "power",
 }
 
+# Other ways people write the same operations
+ALIASES = {"x": "*", "×": "*", "÷": "/", "^": "**"}
+
 
 def calculate(a, b, operation):
     """Return the result of a and b, or raise ValueError if there isn't one."""
@@ -63,7 +66,8 @@ def read_number(prompt):
 def read_operation():
     """Ask until the user types one of the operations in the menu."""
     while True:
-        operation = input("Enter operation: ").strip()
+        operation = input("Enter operation: ").strip().lower()
+        operation = ALIASES.get(operation, operation)
         if operation in OPERATIONS:
             return operation
         print(f"Please enter one of: {'  '.join(OPERATIONS)}")

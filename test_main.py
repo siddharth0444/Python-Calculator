@@ -84,3 +84,9 @@ def test_every_operation_in_the_menu_works(operation):
 def test_read_operation_asks_until_it_gets_one_from_the_menu(type_in):
     type_in("", "plus", "***", " ** ")
     assert read_operation() == "**"
+
+
+@pytest.mark.parametrize("typed, operation", [("x", "*"), ("X", "*"), ("×", "*"), ("÷", "/"), ("^", "**")])
+def test_read_operation_accepts_other_symbols(type_in, typed, operation):
+    type_in(typed)
+    assert read_operation() == operation
