@@ -123,3 +123,14 @@ def test_the_square_root_of_a_negative_number_is_refused():
 
 def test_abs_drops_the_sign():
     assert evaluate("abs(3 - 10) + abs(2)") == 9
+
+
+def test_logarithms():
+    assert evaluate("log(1000)") == pytest.approx(3)
+    assert evaluate("ln(e ** 2)") == pytest.approx(2)
+
+
+@pytest.mark.parametrize("text", ["log(0)", "ln(-1)"])
+def test_logarithms_need_a_number_above_zero(text):
+    with pytest.raises(ValueError, match="above zero"):
+        evaluate(text)
