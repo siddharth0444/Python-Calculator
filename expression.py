@@ -69,7 +69,15 @@ class Parser:
         if self.peek() == "+":
             self.take()
             return self.signed()
-        return self.value()
+        return self.power()
+
+    def power(self):
+        base = self.value()
+        if self.peek() == "**":
+            self.take()
+            # The power may have a sign or a power of its own: 2 ** -1, 2 ** 3 ** 2
+            return calculate(base, self.signed(), "**")
+        return base
 
     def value(self):
         token = self.take()
