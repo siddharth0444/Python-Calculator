@@ -1,5 +1,6 @@
 """Work out a whole calculation typed on one line, such as 2 * (3 + 4)."""
 
+import difflib
 import math
 import re
 
@@ -99,7 +100,8 @@ class Parser:
         if token in FUNCTIONS:
             return FUNCTIONS[token](self.value())
         if token.isalpha():
-            raise ValueError(f"Unknown name: {token}")
+            close = difflib.get_close_matches(token, [*CONSTANTS, *FUNCTIONS], n=1)
+            raise ValueError(f"Unknown name: {token}" + (f". Did you mean {close[0]}?" if close else ""))
         if token == "(":
             result = self.sum()
             if self.peek() is None:

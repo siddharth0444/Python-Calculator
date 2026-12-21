@@ -160,3 +160,8 @@ def test_factorials(text, expected):
 def test_factorials_that_do_not_exist_are_refused(text, message):
     with pytest.raises(ValueError, match=message):
         evaluate(text)
+
+
+def test_a_misspelt_name_gets_a_suggestion():
+    with pytest.raises(ValueError, match="Did you mean sqrt?"):
+        evaluate("sqr(16)")
