@@ -3,11 +3,11 @@
 import math
 import re
 
-from functions import FUNCTIONS
+from functions import FUNCTIONS, factorial
 from operations import ALIASES, calculate, parse_number
 
 NUMBER = r"(?:\d[\d,]*\.?\d*|\.\d+)(?:e[+-]?\d+)?"
-TOKEN = re.compile(rf"{NUMBER}|[a-z]+|\*\*|//|[-+*/%()^×÷]")
+TOKEN = re.compile(rf"{NUMBER}|[a-z]+|\*\*|//|[-+*/%()^×÷!]")
 
 CONSTANTS = {"pi": math.pi, "e": math.e}
 
@@ -76,12 +76,19 @@ class Parser:
         return self.power()
 
     def power(self):
-        base = self.value()
+        base = self.factorial()
         if self.peek() == "**":
             self.take()
             # The power may have a sign or a power of its own: 2 ** -1, 2 ** 3 ** 2
             return calculate(base, self.signed(), "**")
         return base
+
+    def factorial(self):
+        result = self.value()
+        while self.peek() == "!":
+            self.take()
+            result = factorial(result)
+        return result
 
     def value(self):
         token = self.take()

@@ -147,3 +147,16 @@ def test_angles_are_in_degrees(text, expected):
 def test_a_right_angle_has_no_tangent(text):
     with pytest.raises(ValueError, match="no tangent"):
         evaluate(text)
+
+
+@pytest.mark.parametrize("text, expected", [("5!", 120), ("0!", 1), ("3!!", 720), ("2 ^ 3!", 64), ("-3!", -6)])
+def test_factorials(text, expected):
+    assert evaluate(text) == expected
+
+
+@pytest.mark.parametrize(
+    "text, message", [("2.5!", "whole numbers"), ("(-1)!", "whole numbers"), ("171!", "too large")]
+)
+def test_factorials_that_do_not_exist_are_refused(text, message):
+    with pytest.raises(ValueError, match=message):
+        evaluate(text)

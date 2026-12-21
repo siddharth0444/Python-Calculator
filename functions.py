@@ -35,6 +35,14 @@ def tangent(degrees):
     return sine(degrees) / cosine(degrees)
 
 
+def factorial(x):
+    if x < 0 or x != int(x):
+        raise ValueError("Only whole numbers from 0 up have a factorial")
+    if x > 170:
+        raise ValueError("The result is too large to show")
+    return float(math.factorial(int(x)))
+
+
 FUNCTIONS = {
     "sqrt": square_root,
     "abs": abs,
