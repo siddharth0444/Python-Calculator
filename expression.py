@@ -1,11 +1,14 @@
 """Work out a whole calculation typed on one line, such as 2 * (3 + 4)."""
 
+import math
 import re
 
 from operations import ALIASES, calculate, parse_number
 
 NUMBER = r"(?:\d[\d,]*\.?\d*|\.\d+)(?:e[+-]?\d+)?"
-TOKEN = re.compile(rf"{NUMBER}|\*\*|//|[-+*/%()^x×÷]")
+TOKEN = re.compile(rf"{NUMBER}|[a-z]+|\*\*|//|[-+*/%()^×÷]")
+
+CONSTANTS = {"pi": math.pi, "e": math.e}
 
 
 def tokenize(text):
@@ -83,6 +86,10 @@ class Parser:
         token = self.take()
         if token[0].isdigit() or token[0] == ".":
             return parse_number(token)
+        if token in CONSTANTS:
+            return CONSTANTS[token]
+        if token.isalpha():
+            raise ValueError(f"Unknown name: {token}")
         if token == "(":
             result = self.sum()
             if self.peek() is None:

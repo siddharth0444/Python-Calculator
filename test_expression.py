@@ -99,3 +99,13 @@ def test_the_order_of_operations_matches_python(text):
 def test_very_deep_nesting_is_refused(text):
     with pytest.raises(ValueError, match="too many"):
         evaluate(text)
+
+
+def test_pi_and_e_have_names():
+    assert evaluate("2 * pi") == pytest.approx(6.283185307)
+    assert evaluate("E ** 0 + e") == pytest.approx(3.718281828)
+
+
+def test_unknown_names_are_refused():
+    with pytest.raises(ValueError, match="Unknown name: tau"):
+        evaluate("tau / 2")
