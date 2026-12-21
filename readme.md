@@ -7,10 +7,13 @@ My first Python project: a simple command-line calculator, made to practise Pyth
 ## 🚀 Features
 
 - Addition, subtraction, multiplication, division (with or without the remainder), remainder and powers
+- Whole calculations with brackets, in the usual order: `2 * (3 + 4)`
+- Functions `sqrt`, `abs`, `log`, `ln`, `sin`, `cos` and `tan` (in degrees), factorials such as `5!`, and the constants `pi` and `e`
 - Whole and decimal numbers, with or without commas
-- `ans` reuses the previous result, and `h` lists the calculations so far
+- `ans` reuses the previous result, `h` lists the calculations so far and `c` clears them
 - Also accepts `x`, `÷` and `^`
 - Works in one line from the terminal, without any prompts
+- `help` lists everything you can type
 - Asks again after a typo, and explains results that don't exist, such as division by zero
 - Keeps going until you quit
 
@@ -45,6 +48,21 @@ For a single calculation, put it after the command. Quote the operation, because
 ```bash
 python main.py 7.5 "*" 3
 ```
+
+Or give it a whole calculation in quotes:
+
+```bash
+python main.py "sqrt(3^2 + 4^2)"
+```
+
+## 📁 Files
+
+| File | What it does |
+| :-- | :-- |
+| `main.py` | Asks for the calculation and prints the result |
+| `expression.py` | Reads a whole calculation and works it out in the right order |
+| `functions.py` | `sqrt`, `sin` and the other functions |
+| `operations.py` | The basic operations, and how numbers are read and shown |
 
 ## 🧪 Tests
 
