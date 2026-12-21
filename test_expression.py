@@ -119,3 +119,7 @@ def test_square_roots(text, expected):
 def test_the_square_root_of_a_negative_number_is_refused():
     with pytest.raises(ValueError, match="no square root"):
         evaluate("sqrt(-4)")
+
+
+def test_abs_drops_the_sign():
+    assert evaluate("abs(3 - 10) + abs(2)") == 9

@@ -9,4 +9,7 @@ def square_root(x):
     return math.sqrt(x)
 
 
-FUNCTIONS = {"sqrt": square_root}
+FUNCTIONS = {
+    "sqrt": square_root,
+    "abs": abs,
+}
