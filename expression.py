@@ -66,6 +66,13 @@ class Parser:
         token = self.take()
         if token[0].isdigit() or token[0] == ".":
             return parse_number(token)
+        if token == "(":
+            result = self.sum()
+            if self.peek() is None:
+                raise ValueError("A bracket is not closed")
+            if self.take() != ")":
+                raise ValueError("Expected an operation or a closing bracket")
+            return result
         raise ValueError(f"Expected a number, not {token}")
 
 

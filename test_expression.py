@@ -45,3 +45,16 @@ def test_multiplication_and_division_come_before_sums(text, expected):
 def test_division_by_zero_is_refused_inside_a_calculation():
     with pytest.raises(ValueError, match="Division by zero"):
         evaluate("1 + 2 / 0")
+
+
+@pytest.mark.parametrize("text, expected", [("2 * (3 + 4)", 14), ("((5))", 5), ("(1 + 2) * (7 - (3 - 1))", 15)])
+def test_brackets_come_first(text, expected):
+    assert evaluate(text) == expected
+
+
+@pytest.mark.parametrize(
+    "text, message", [("(1 + 2", "not closed"), ("(1 2)", "closing bracket"), ("()", "Expected a number")]
+)
+def test_unmatched_brackets_are_explained(text, message):
+    with pytest.raises(ValueError, match=message):
+        evaluate(text)
