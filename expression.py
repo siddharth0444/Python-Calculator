@@ -37,8 +37,9 @@ class Parser:
     come first in a calculation to the method below it.
     """
 
-    def __init__(self, tokens):
+    def __init__(self, tokens, previous=None):
         self.tokens = tokens
+        self.previous = previous
         self.position = 0
 
     def peek(self):
@@ -95,6 +96,10 @@ class Parser:
         token = self.take()
         if token[0].isdigit() or token[0] == ".":
             return parse_number(token)
+        if token == "ans":
+            if self.previous is None:
+                raise ValueError("There is no previous result yet")
+            return self.previous
         if token in CONSTANTS:
             return CONSTANTS[token]
         if token in FUNCTIONS:
@@ -112,9 +117,12 @@ class Parser:
         raise ValueError(f"Expected a number, not {token}")
 
 
-def evaluate(text):
-    """Return the result of a whole calculation, or raise ValueError."""
-    parser = Parser(tokenize(text))
+def evaluate(text, previous=None):
+    """Return the result of a whole calculation, or raise ValueError.
+
+    In the text, ans stands for the previous result.
+    """
+    parser = Parser(tokenize(text), previous)
     try:
         result = parser.sum()
     except RecursionError:

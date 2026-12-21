@@ -165,3 +165,12 @@ def test_factorials_that_do_not_exist_are_refused(text, message):
 def test_a_misspelt_name_gets_a_suggestion():
     with pytest.raises(ValueError, match="Did you mean sqrt?"):
         evaluate("sqr(16)")
+
+
+def test_ans_works_inside_a_calculation():
+    assert evaluate("(ans + 1) * 2", 4) == 10
+
+
+def test_ans_needs_a_previous_result():
+    with pytest.raises(ValueError, match="no previous result"):
+        evaluate("ans + 1")
