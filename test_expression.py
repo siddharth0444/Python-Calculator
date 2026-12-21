@@ -134,3 +134,16 @@ def test_logarithms():
 def test_logarithms_need_a_number_above_zero(text):
     with pytest.raises(ValueError, match="above zero"):
         evaluate(text)
+
+
+@pytest.mark.parametrize(
+    "text, expected", [("sin(30)", 0.5), ("sin(180)", 0), ("cos(60)", 0.5), ("cos(90)", 0), ("tan(45)", 1)]
+)
+def test_angles_are_in_degrees(text, expected):
+    assert evaluate(text) == pytest.approx(expected, abs=1e-14)
+
+
+@pytest.mark.parametrize("text", ["tan(90)", "tan(-270)"])
+def test_a_right_angle_has_no_tangent(text):
+    with pytest.raises(ValueError, match="no tangent"):
+        evaluate(text)

@@ -20,9 +20,27 @@ def logarithm(function):
     return checked
 
 
+def sine(degrees):
+    # Rounding hides noise: math.sin gives 0.0000000000000001 for 180 degrees, not 0
+    return round(math.sin(math.radians(degrees)), 15)
+
+
+def cosine(degrees):
+    return round(math.cos(math.radians(degrees)), 15)
+
+
+def tangent(degrees):
+    if cosine(degrees) == 0:
+        raise ValueError(f"There is no tangent at {degrees:g} degrees")
+    return sine(degrees) / cosine(degrees)
+
+
 FUNCTIONS = {
     "sqrt": square_root,
     "abs": abs,
     "log": logarithm(math.log10),
     "ln": logarithm(math.log),
+    "sin": sine,
+    "cos": cosine,
+    "tan": tangent,
 }
