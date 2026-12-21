@@ -1,0 +1,67 @@
+"""The arithmetic behind the calculator, and how numbers and operations are written."""
+
+import math
+
+OPERATIONS = {
+    "+": "addition",
+    "-": "subtraction",
+    "*": "multiplication",
+    "/": "division",
+    "//": "division without the remainder",
+    "%": "remainder",
+    "**": "power",
+}
+
+# Other ways people write the same operations
+ALIASES = {"x": "*", "×": "*", "÷": "/", "^": "**"}
+
+
+def calculate(a, b, operation):
+    """Return the result of a and b, or raise ValueError if there isn't one."""
+    match operation:
+        case "+":
+            return a + b
+        case "-":
+            return a - b
+        case "*":
+            return a * b
+        case "/":
+            if b == 0:
+                raise ValueError("Division by zero is not allowed")
+            return a / b
+        case "//":
+            if b == 0:
+                raise ValueError("Division by zero is not allowed")
+            return a // b
+        case "%":
+            if b == 0:
+                raise ValueError("Division by zero is not allowed")
+            return a % b
+        case "**":
+            if a == 0 and b < 0:
+                raise ValueError("Zero cannot have a negative power")
+            if a < 0 and b != int(b):
+                raise ValueError("A negative number needs a whole-number power")
+            return a**b
+        case _:
+            raise ValueError(f"Unknown operation: {operation}")
+
+
+def format_number(value):
+    """Show 9.0 as 9, and hide rounding noise such as 0.30000000000000004."""
+    return f"{value + 0:.12g}"  # adding 0 turns -0.0 into 0.0
+
+
+def parse_number(text):
+    """Turn text into a number, or raise ValueError."""
+    number = float(text.replace(",", ""))
+    # float() also accepts the words "nan" and "inf"
+    if not math.isfinite(number):
+        raise ValueError(f"Not a number: {text}")
+    return number
+
+
+def parse_operation(text):
+    """Tidy up a typed operation, turning other symbols into the ones in the menu."""
+    text = text.strip().lower()
+    return ALIASES.get(text, text)
