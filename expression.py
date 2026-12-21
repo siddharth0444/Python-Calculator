@@ -56,11 +56,20 @@ class Parser:
         return result
 
     def product(self):
-        result = self.value()
+        result = self.signed()
         while self.peek() in ("*", "/", "//", "%"):
             operation = self.take()
-            result = calculate(result, self.value(), operation)
+            result = calculate(result, self.signed(), operation)
         return result
+
+    def signed(self):
+        if self.peek() == "-":
+            self.take()
+            return -self.signed()
+        if self.peek() == "+":
+            self.take()
+            return self.signed()
+        return self.value()
 
     def value(self):
         token = self.take()

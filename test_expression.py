@@ -58,3 +58,8 @@ def test_brackets_come_first(text, expected):
 def test_unmatched_brackets_are_explained(text, message):
     with pytest.raises(ValueError, match=message):
         evaluate(text)
+
+
+@pytest.mark.parametrize("text, expected", [("-5 + 2", -3), ("3 * -2", -6), ("4 - -1", 5), ("-(2 + 3)", -5), ("+7", 7)])
+def test_numbers_and_brackets_can_have_a_sign(text, expected):
+    assert evaluate(text) == expected
