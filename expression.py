@@ -2,6 +2,8 @@
 
 import re
 
+from operations import calculate, parse_number
+
 NUMBER = r"(?:\d[\d,]*\.?\d*|\.\d+)(?:e[+-]?\d+)?"
 TOKEN = re.compile(rf"{NUMBER}|\*\*|//|[-+*/%()]")
 
@@ -21,3 +23,45 @@ def tokenize(text):
         tokens.append(match.group())
         position = match.end()
     return tokens
+
+
+class Parser:
+    """Works through the tokens from left to right."""
+
+    def __init__(self, tokens):
+        self.tokens = tokens
+        self.position = 0
+
+    def peek(self):
+        """Return the next token without moving past it, or None at the end."""
+        return self.tokens[self.position] if self.position < len(self.tokens) else None
+
+    def take(self):
+        """Return the next token and move past it."""
+        token = self.peek()
+        if token is None:
+            raise ValueError("The calculation is not finished")
+        self.position += 1
+        return token
+
+    def sum(self):
+        result = self.value()
+        while self.peek() in ("+", "-"):
+            operation = self.take()
+            result = calculate(result, self.value(), operation)
+        return result
+
+    def value(self):
+        token = self.take()
+        if token[0].isdigit() or token[0] == ".":
+            return parse_number(token)
+        raise ValueError(f"Expected a number, not {token}")
+
+
+def evaluate(text):
+    """Return the result of a whole calculation, or raise ValueError."""
+    parser = Parser(tokenize(text))
+    result = parser.sum()
+    if parser.peek() is not None:
+        raise ValueError(f"Did not expect {parser.peek()} there")
+    return result
