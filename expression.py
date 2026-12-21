@@ -130,3 +130,17 @@ def evaluate(text, previous=None):
     if parser.peek() is not None:
         raise ValueError(f"Did not expect {parser.peek()} there")
     return result
+
+
+def is_calculation(text):
+    """Tell a calculation, such as 1 + 2 or pi, from a plain number or a typo."""
+    try:
+        parse_number(text)
+        return False
+    except ValueError:
+        pass
+    try:
+        tokens = tokenize(text)
+    except ValueError:
+        return False
+    return len(tokens) > 1 or tokens[:1] in [[name] for name in CONSTANTS]

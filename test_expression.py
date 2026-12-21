@@ -1,6 +1,6 @@
 import pytest
 
-from expression import evaluate, tokenize
+from expression import evaluate, is_calculation, tokenize
 
 
 @pytest.mark.parametrize(
@@ -174,3 +174,13 @@ def test_ans_works_inside_a_calculation():
 def test_ans_needs_a_previous_result():
     with pytest.raises(ValueError, match="no previous result"):
         evaluate("ans + 1")
+
+
+@pytest.mark.parametrize("text", ["1 + 2", "sqrt(2)", "-(3)", "pi", "5!", "ans * 2"])
+def test_is_calculation(text):
+    assert is_calculation(text)
+
+
+@pytest.mark.parametrize("text", ["5", "-5", "1,000", "ans", "abc", "", "$5", "nan"])
+def test_numbers_and_typos_are_not_calculations(text):
+    assert not is_calculation(text)
