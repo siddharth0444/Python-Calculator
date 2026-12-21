@@ -4,19 +4,24 @@ from expression import evaluate
 from operations import OPERATIONS, calculate, format_number, parse_number, parse_operation
 
 
+def understand_number(text, previous=None):
+    """Return the number a reply stands for, or None after explaining the problem."""
+    if text.strip().lower() == "ans":
+        if previous is None:
+            print("There is no previous result yet")
+        return previous
+    try:
+        return parse_number(text)
+    except ValueError:
+        print("Please enter a number, such as 12 or 3.5")
+        return None
+
+
 def read_number(prompt, previous=None):
     """Ask until the user types a number, or ans for the previous result."""
-    while True:
-        text = input(prompt)
-        if text.strip().lower() == "ans":
-            if previous is not None:
-                return previous
-            print("There is no previous result yet")
-            continue
-        try:
-            return parse_number(text)
-        except ValueError:
-            print("Please enter a number, such as 12 or 3.5")
+    while (number := understand_number(input(prompt), previous)) is None:
+        pass
+    return number
 
 
 def read_operation():
