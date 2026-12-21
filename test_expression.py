@@ -76,3 +76,20 @@ def test_powers_come_before_everything_but_brackets(text, expected):
 @pytest.mark.parametrize("text, expected", [("2x3", 6), ("2 X 3", 6), ("2 × 3", 6), ("9 ÷ 2", 4.5), ("2 ^ 3", 8)])
 def test_other_symbols_work_inside_a_calculation(text, expected):
     assert evaluate(text) == expected
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "1 - 2 - 3 + 4",
+        "2 + 3 * 4 - 5 / 2",
+        "-3 ** 2 + (-3) ** 2",
+        "2 ** 0.5 * 2 ** 0.5",
+        "100 // 7 % 5 * 3",
+        "-7 // 2 + -7 % 3",
+        "((1 + 2) * (3 + 4)) ** 2 / 9",
+        "8 / 4 / 2 * -1",
+    ],
+)
+def test_the_order_of_operations_matches_python(text):
+    assert evaluate(text) == pytest.approx(eval(text))
