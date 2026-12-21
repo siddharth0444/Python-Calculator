@@ -16,8 +16,8 @@ OPERATIONS = {
 ALIASES = {"x": "*", "×": "*", "÷": "/", "^": "**"}
 
 
-def calculate(a, b, operation):
-    """Return the result of a and b, or raise ValueError if there isn't one."""
+def apply(a, b, operation):
+    """Return a and b combined by the operation, however large that is."""
     if b == 0 and operation in ("/", "//", "%"):
         raise ValueError("Division by zero is not allowed")
     match operation:
@@ -41,6 +41,17 @@ def calculate(a, b, operation):
             return a**b
         case _:
             raise ValueError(f"Unknown operation: {operation}")
+
+
+def calculate(a, b, operation):
+    """Return the result of a and b, or raise ValueError if there isn't one."""
+    try:
+        result = apply(a, b, operation)
+    except OverflowError:
+        result = math.inf
+    if math.isinf(result):
+        raise ValueError("The result is too large to show")
+    return result
 
 
 def format_number(value):

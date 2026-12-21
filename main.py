@@ -1,4 +1,3 @@
-import math
 import sys
 
 from operations import OPERATIONS, calculate, format_number, parse_number, parse_operation
@@ -44,8 +43,6 @@ def run_calculation(previous=None, history=None):
 
     try:
         result = calculate(a, b, operation)
-        if math.isinf(result):
-            raise OverflowError
         line = f"{format_number(a)} {operation} {format_number(b)} = {format_number(result)}"
         print(line)
         if history is not None:
@@ -53,8 +50,6 @@ def run_calculation(previous=None, history=None):
         return result
     except ValueError as error:
         print(error)
-    except OverflowError:
-        print("The result is too large to show")
     return previous
 
 
@@ -63,13 +58,7 @@ def calculate_once(arguments):
     if len(arguments) != 3:
         raise ValueError("Usage: python main.py NUMBER OPERATION NUMBER")
     a, operation, b = arguments
-    try:
-        result = calculate(parse_number(a), parse_number(b), parse_operation(operation))
-    except OverflowError:
-        result = math.inf
-    if math.isinf(result):
-        raise ValueError("The result is too large to show")
-    return format_number(result)
+    return format_number(calculate(parse_number(a), parse_number(b), parse_operation(operation)))
 
 
 def main():
