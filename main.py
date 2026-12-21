@@ -1,5 +1,6 @@
 import sys
 
+from expression import evaluate
 from operations import OPERATIONS, calculate, format_number, parse_number, parse_operation
 
 
@@ -54,9 +55,14 @@ def run_calculation(previous=None, history=None):
 
 
 def calculate_once(arguments):
-    """Work out arguments such as ["7.5", "x", "3"]. Return the text to print, or raise ValueError."""
+    """Work out arguments such as ["7.5", "x", "3"] or ["2 * (3 + 4)"].
+
+    Return the text to print, or raise ValueError.
+    """
+    if len(arguments) == 1:
+        return format_number(evaluate(arguments[0]))
     if len(arguments) != 3:
-        raise ValueError("Usage: python main.py NUMBER OPERATION NUMBER")
+        raise ValueError('Usage: python main.py NUMBER OPERATION NUMBER, or python main.py "CALCULATION"')
     a, operation, b = arguments
     return format_number(calculate(parse_number(a), parse_number(b), parse_operation(operation)))
 

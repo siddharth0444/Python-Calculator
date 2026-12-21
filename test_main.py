@@ -143,7 +143,7 @@ def test_history_leaves_out_failed_calculations(type_in, capsys):
 
 @pytest.mark.parametrize(
     "arguments, expected",
-    [(["7.5", "x", "3"], "22.5"), (["-2", "^", "3"], "-8"), (["1,000", "/", "4"], "250")],
+    [(["7.5", "x", "3"], "22.5"), (["-2", "^", "3"], "-8"), (["1,000", "/", "4"], "250"), (["2 * (3 + 4)"], "14")],
 )
 def test_calculate_once(arguments, expected):
     assert calculate_once(arguments) == expected
@@ -153,6 +153,7 @@ def test_calculate_once(arguments, expected):
     "arguments, message",
     [
         (["1", "+"], "Usage"),
+        (["1 + "], "not finished"),
         (["1", "/", "0"], "Division by zero"),
         (["1", "?", "2"], "Unknown operation"),
         (["10", "**", "999"], "too large"),
