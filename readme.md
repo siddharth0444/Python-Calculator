@@ -25,7 +25,7 @@ python main.py
 ```
 
 ```text
-Enter first number: 7.5
+Enter first number, or a whole calculation: 7.5
 Enter second number: 3
 Which operation do you want to perform?
   +  addition

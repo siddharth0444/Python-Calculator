@@ -1,6 +1,6 @@
 import sys
 
-from expression import evaluate
+from expression import evaluate, is_calculation
 from operations import OPERATIONS, calculate, format_number, parse_number, parse_operation
 
 
@@ -33,13 +33,33 @@ def read_operation():
         print(f"Please enter one of: {'  '.join(OPERATIONS)}")
 
 
+def run_expression(text, previous=None, history=None):
+    """Print the result of a whole calculation. Return it, or the previous one if there isn't a new one."""
+    try:
+        result = evaluate(text, previous)
+    except ValueError as error:
+        print(error)
+        return previous
+    line = f"{text} = {format_number(result)}"
+    print(line)
+    if history is not None:
+        history.append(line)
+    return result
+
+
 def run_calculation(previous=None, history=None):
-    """Ask for two numbers and an operation, then print the result.
+    """Ask for two numbers and an operation, or a whole calculation, then print the result.
 
     Return the result, or the previous one if there isn't a new one.
     A finished calculation is also added to the history list, if there is one.
     """
-    a = read_number("Enter first number: ", previous)
+    while True:
+        text = input("Enter first number, or a whole calculation: ")
+        if is_calculation(text):
+            return run_expression(text.strip(), previous, history)
+        a = understand_number(text, previous)
+        if a is not None:
+            break
     b = read_number("Enter second number: ", previous)
 
     print("Which operation do you want to perform?")

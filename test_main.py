@@ -163,3 +163,17 @@ def test_calculate_once(arguments, expected):
 def test_calculate_once_explains_what_is_wrong(arguments, message):
     with pytest.raises(ValueError, match=message):
         calculate_once(arguments)
+
+
+def test_a_whole_calculation_can_be_typed_at_the_first_prompt(type_in, capsys):
+    type_in("2 * (3 + 4)", "", "ans / 7", "h", "q")
+    main()
+    out = capsys.readouterr().out
+    assert out.count("2 * (3 + 4) = 14") == 2  # once as the result, once in the history
+    assert out.count("ans / 7 = 2") == 2
+
+
+def test_a_mistake_in_a_whole_calculation_keeps_the_previous_result(type_in, capsys):
+    type_in("(1 + 2")
+    assert run_calculation(21.0) == 21
+    assert "not closed" in capsys.readouterr().out
