@@ -96,7 +96,10 @@ class Parser:
 def evaluate(text):
     """Return the result of a whole calculation, or raise ValueError."""
     parser = Parser(tokenize(text))
-    result = parser.sum()
+    try:
+        result = parser.sum()
+    except RecursionError:
+        raise ValueError("There are too many brackets or signs inside each other") from None
     if parser.peek() is not None:
         raise ValueError(f"Did not expect {parser.peek()} there")
     return result

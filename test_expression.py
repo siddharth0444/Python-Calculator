@@ -93,3 +93,9 @@ def test_other_symbols_work_inside_a_calculation(text, expected):
 )
 def test_the_order_of_operations_matches_python(text):
     assert evaluate(text) == pytest.approx(eval(text))
+
+
+@pytest.mark.parametrize("text", ["(" * 50_000 + "1" + ")" * 50_000, "-" * 50_000 + "1"])
+def test_very_deep_nesting_is_refused(text):
+    with pytest.raises(ValueError, match="too many"):
+        evaluate(text)
