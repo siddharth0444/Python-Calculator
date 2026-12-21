@@ -33,3 +33,15 @@ def test_sums_run_from_left_to_right(text, expected):
 def test_evaluate_explains_what_is_wrong(text, message):
     with pytest.raises(ValueError, match=message):
         evaluate(text)
+
+
+@pytest.mark.parametrize(
+    "text, expected", [("2 + 3 * 4", 14), ("20 / 2 / 5", 2), ("7 // 2 + 7 % 2", 4), ("2 * 3 - 4 * 5", -14)]
+)
+def test_multiplication_and_division_come_before_sums(text, expected):
+    assert evaluate(text) == expected
+
+
+def test_division_by_zero_is_refused_inside_a_calculation():
+    with pytest.raises(ValueError, match="Division by zero"):
+        evaluate("1 + 2 / 0")

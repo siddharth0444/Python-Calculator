@@ -26,7 +26,11 @@ def tokenize(text):
 
 
 class Parser:
-    """Works through the tokens from left to right."""
+    """Works through the tokens from left to right.
+
+    Each method handles the operations that go together, and leaves the ones that
+    come first in a calculation to the method below it.
+    """
 
     def __init__(self, tokens):
         self.tokens = tokens
@@ -45,8 +49,15 @@ class Parser:
         return token
 
     def sum(self):
-        result = self.value()
+        result = self.product()
         while self.peek() in ("+", "-"):
+            operation = self.take()
+            result = calculate(result, self.product(), operation)
+        return result
+
+    def product(self):
+        result = self.value()
+        while self.peek() in ("*", "/", "//", "%"):
             operation = self.take()
             result = calculate(result, self.value(), operation)
         return result
