@@ -14,3 +14,8 @@ from expression import tokenize
 )
 def test_tokenize(text, tokens):
     assert tokenize(text) == tokens
+
+
+def test_tokenize_refuses_other_characters():
+    with pytest.raises(ValueError, match="Unexpected character: \\$"):
+        tokenize("2 + $3")
