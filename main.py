@@ -1,6 +1,7 @@
 import sys
 
-from expression import evaluate, is_calculation
+from expression import CONSTANTS, evaluate, is_calculation
+from functions import FUNCTIONS
 from operations import OPERATIONS, calculate, format_number, parse_number, parse_operation
 
 
@@ -55,6 +56,9 @@ def run_calculation(previous=None, history=None):
     """
     while True:
         text = input("Enter first number, or a whole calculation: ")
+        if text.strip().lower() == "help":
+            print(HELP)
+            continue
         if is_calculation(text):
             return run_expression(text.strip(), previous, history)
         a = understand_number(text, previous)
@@ -79,11 +83,21 @@ def run_calculation(previous=None, history=None):
     return previous
 
 
+HELP = f"""Type a number, or a whole calculation such as 2 * (3 + 4).
+
+Operations: {"  ".join(OPERATIONS)}  !
+Functions:  {"  ".join(FUNCTIONS)}  (angles are in degrees)
+Constants:  {"  ".join(CONSTANTS)}
+ans is the previous result."""
+
+
 def calculate_once(arguments):
     """Work out arguments such as ["7.5", "x", "3"] or ["2 * (3 + 4)"].
 
     Return the text to print, or raise ValueError.
     """
+    if arguments in (["-h"], ["--help"]):
+        return HELP
     if len(arguments) == 1:
         return format_number(evaluate(arguments[0]))
     if len(arguments) != 3:

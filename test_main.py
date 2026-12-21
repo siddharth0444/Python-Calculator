@@ -1,5 +1,7 @@
 import pytest
 
+from expression import CONSTANTS
+from functions import FUNCTIONS
 from main import (
     OPERATIONS,
     calculate,
@@ -183,3 +185,11 @@ def test_the_history_can_be_cleared(type_in, capsys):
     type_in("1 + 2", "c", "h", "q")
     main()
     assert capsys.readouterr().out.endswith("History cleared\nNo calculations yet\n")
+
+
+def test_help_lists_every_operation_function_and_constant(type_in, capsys):
+    type_in("help", "1 + 2")
+    assert run_calculation() == 3
+    words = capsys.readouterr().out.split()
+    assert {*OPERATIONS, *FUNCTIONS, *CONSTANTS} <= set(words)
+    assert calculate_once(["--help"]).split() == words[: words.index("result.") + 1]
