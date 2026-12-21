@@ -109,3 +109,13 @@ def test_pi_and_e_have_names():
 def test_unknown_names_are_refused():
     with pytest.raises(ValueError, match="Unknown name: tau"):
         evaluate("tau / 2")
+
+
+@pytest.mark.parametrize("text, expected", [("sqrt(16)", 4), ("sqrt 9 + 1", 4), ("2 * sqrt(3 ** 2 + 4 ** 2)", 10)])
+def test_square_roots(text, expected):
+    assert evaluate(text) == expected
+
+
+def test_the_square_root_of_a_negative_number_is_refused():
+    with pytest.raises(ValueError, match="no square root"):
+        evaluate("sqrt(-4)")

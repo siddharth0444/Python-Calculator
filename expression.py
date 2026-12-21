@@ -3,6 +3,7 @@
 import math
 import re
 
+from functions import FUNCTIONS
 from operations import ALIASES, calculate, parse_number
 
 NUMBER = r"(?:\d[\d,]*\.?\d*|\.\d+)(?:e[+-]?\d+)?"
@@ -88,6 +89,8 @@ class Parser:
             return parse_number(token)
         if token in CONSTANTS:
             return CONSTANTS[token]
+        if token in FUNCTIONS:
+            return FUNCTIONS[token](self.value())
         if token.isalpha():
             raise ValueError(f"Unknown name: {token}")
         if token == "(":
