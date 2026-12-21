@@ -95,12 +95,16 @@ def calculate_once(arguments):
 def read_next(history):
     """Ask what to do after a calculation. Return whether to do another one."""
     while True:
-        choice = input("Press Enter to calculate again, h for history, or q to quit: ").strip().lower()
+        choice = input("Press Enter to calculate again, h for history, c to clear it, or q to quit: ").strip().lower()
         if choice == "q":
             return False
-        if choice != "h":
+        if choice == "h":
+            print("\n".join(history) or "No calculations yet")
+        elif choice == "c":
+            history.clear()
+            print("History cleared")
+        else:
             return True
-        print("\n".join(history) or "No calculations yet")
 
 
 def main():

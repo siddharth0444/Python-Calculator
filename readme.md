@@ -37,7 +37,7 @@ Which operation do you want to perform?
   ** power
 Enter operation: *
 7.5 * 3 = 22.5
-Press Enter to calculate again, h for history, or q to quit: q
+Press Enter to calculate again, h for history, c to clear it, or q to quit: q
 ```
 
 For a single calculation, put it after the command. Quote the operation, because the terminal gives `*` a meaning of its own:

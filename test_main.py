@@ -177,3 +177,9 @@ def test_a_mistake_in_a_whole_calculation_keeps_the_previous_result(type_in, cap
     type_in("(1 + 2")
     assert run_calculation(21.0) == 21
     assert "not closed" in capsys.readouterr().out
+
+
+def test_the_history_can_be_cleared(type_in, capsys):
+    type_in("1 + 2", "c", "h", "q")
+    main()
+    assert capsys.readouterr().out.endswith("History cleared\nNo calculations yet\n")
