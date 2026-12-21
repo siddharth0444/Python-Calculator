@@ -92,14 +92,23 @@ def calculate_once(arguments):
     return format_number(calculate(parse_number(a), parse_number(b), parse_operation(operation)))
 
 
+def read_next(history):
+    """Ask what to do after a calculation. Return whether to do another one."""
+    while True:
+        choice = input("Press Enter to calculate again, h for history, or q to quit: ").strip().lower()
+        if choice == "q":
+            return False
+        if choice != "h":
+            return True
+        print("\n".join(history) or "No calculations yet")
+
+
 def main():
     result = None
     history = []
     while True:
         result = run_calculation(result, history)
-        while (choice := input("Press Enter to calculate again, h for history, or q to quit: ").strip().lower()) == "h":
-            print("\n".join(history) or "No calculations yet")
-        if choice == "q":
+        if not read_next(history):
             break
 
 
