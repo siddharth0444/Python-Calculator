@@ -2,10 +2,10 @@
 
 import re
 
-from operations import calculate, parse_number
+from operations import ALIASES, calculate, parse_number
 
 NUMBER = r"(?:\d[\d,]*\.?\d*|\.\d+)(?:e[+-]?\d+)?"
-TOKEN = re.compile(rf"{NUMBER}|\*\*|//|[-+*/%()]")
+TOKEN = re.compile(rf"{NUMBER}|\*\*|//|[-+*/%()^x×÷]")
 
 
 def tokenize(text):
@@ -20,7 +20,7 @@ def tokenize(text):
         match = TOKEN.match(text, position)
         if not match:
             raise ValueError(f"Unexpected character: {text[position]}")
-        tokens.append(match.group())
+        tokens.append(ALIASES.get(match.group(), match.group()))
         position = match.end()
     return tokens
 
