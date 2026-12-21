@@ -18,6 +18,8 @@ ALIASES = {"x": "*", "×": "*", "÷": "/", "^": "**"}
 
 def calculate(a, b, operation):
     """Return the result of a and b, or raise ValueError if there isn't one."""
+    if b == 0 and operation in ("/", "//", "%"):
+        raise ValueError("Division by zero is not allowed")
     match operation:
         case "+":
             return a + b
@@ -26,16 +28,10 @@ def calculate(a, b, operation):
         case "*":
             return a * b
         case "/":
-            if b == 0:
-                raise ValueError("Division by zero is not allowed")
             return a / b
         case "//":
-            if b == 0:
-                raise ValueError("Division by zero is not allowed")
             return a // b
         case "%":
-            if b == 0:
-                raise ValueError("Division by zero is not allowed")
             return a % b
         case "**":
             if a == 0 and b < 0:
