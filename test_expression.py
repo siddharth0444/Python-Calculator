@@ -217,3 +217,16 @@ def test_cube_roots_of_cubes_are_exact(text, expected):
 
 def test_other_cube_roots():
     assert evaluate("cbrt(2) ** 3") == pytest.approx(2)
+
+
+@pytest.mark.parametrize(
+    "text, expected",
+    [("2(3 + 4)", 14), ("(1 + 2)(3 + 4)", 21), ("2sqrt(9)", 6), ("2(3)^2", 18), ("1 + 2(3)", 7), ("8 / 2(4)", 16)],
+)
+def test_the_multiplication_sign_can_be_left_out(text, expected):
+    assert evaluate(text) == expected
+
+
+def test_a_number_can_stand_next_to_a_name():
+    assert evaluate("2pi") == pytest.approx(6.283185307)
+    assert evaluate("3ans", 5) == 15

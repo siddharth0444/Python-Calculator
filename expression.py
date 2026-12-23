@@ -63,10 +63,16 @@ class Parser:
 
     def product(self):
         result = self.signed()
-        while self.peek() in ("*", "/", "//", "%"):
-            operation = self.take()
-            result = calculate(result, self.signed(), operation)
-        return result
+        while True:
+            token = self.peek()
+            if token in ("*", "/", "//", "%"):
+                self.take()
+                result = calculate(result, self.signed(), token)
+            elif token is not None and (token == "(" or token.isalpha()):
+                # Nothing in between means multiplication: 2(3 + 4), 2pi
+                result = calculate(result, self.power(), "*")
+            else:
+                return result
 
     def signed(self):
         if self.peek() == "-":
