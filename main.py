@@ -122,6 +122,25 @@ def calculate_once(arguments):
     return format_number(calculate(parse_number(a), parse_number(b), parse_operation(operation)))
 
 
+def calculate_lines(lines):
+    """Print the result of the calculation on each line. Return whether all of them worked.
+
+    Empty lines are skipped, and ans stands for the last result.
+    """
+    previous = None
+    worked = True
+    for number, line in enumerate(lines, start=1):
+        if not line.strip():
+            continue
+        try:
+            previous = evaluate(line, previous)
+            print(format_number(previous))
+        except ValueError as error:
+            print(f"Line {number}: {error}", file=sys.stderr)
+            worked = False
+    return worked
+
+
 def use_history(choice, history):
     """Show the history for h, or clear it for c. Return whether the choice was one of these."""
     if choice == "h":
@@ -157,6 +176,8 @@ def main():
 
 
 if __name__ == "__main__":
+    if sys.argv[1:] == ["-"]:
+        sys.exit(0 if calculate_lines(sys.stdin) else 1)
     if len(sys.argv) > 1:
         try:
             print(calculate_once(sys.argv[1:]))

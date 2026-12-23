@@ -5,6 +5,7 @@ from functions import FUNCTIONS
 from main import (
     OPERATIONS,
     calculate,
+    calculate_lines,
     calculate_once,
     format_number,
     main,
@@ -225,3 +226,15 @@ def test_the_history_works_at_the_first_prompt(type_in, capsys):
     type_in("1 + 2", "", "h", "c", "h", "q")
     main()
     assert capsys.readouterr().out.endswith("1 + 2 = 3\nHistory cleared\nNo calculations yet\n")
+
+
+def test_calculate_lines_works_through_a_list(capsys):
+    assert calculate_lines(["1 + 2\n", "\n", "ans * 4\n"])
+    assert capsys.readouterr().out == "3\n12\n"
+
+
+def test_calculate_lines_goes_on_after_a_mistake(capsys):
+    assert not calculate_lines(["6 * 7", "1 / 0", "ans + 1"])
+    out, err = capsys.readouterr()
+    assert out == "42\n43\n"
+    assert err == "Line 2: Division by zero is not allowed\n"
