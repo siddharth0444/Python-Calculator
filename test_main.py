@@ -193,3 +193,16 @@ def test_help_lists_every_operation_function_and_constant(type_in, capsys):
     words = capsys.readouterr().out.split()
     assert {*OPERATIONS, *FUNCTIONS, *CONSTANTS} <= set(words)
     assert calculate_once(["--help"]).split() == words[: words.index("result.") + 1]
+
+
+@pytest.mark.parametrize("text", ["1,5", "1,2,3", "10,00", "1000,000", ",500"])
+def test_misplaced_commas_are_refused(text):
+    with pytest.raises(ValueError, match="Check the commas"):
+        parse_number(text)
+
+
+@pytest.mark.parametrize(
+    "text, expected", [("10,00,000", 1e6), ("1,000,000", 1e6), ("-1,000.5", -1000.5), ("1,000e2", 1e5)]
+)
+def test_both_ways_of_grouping_digits_are_accepted(text, expected):
+    assert parse_number(text) == expected

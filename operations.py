@@ -1,6 +1,7 @@
 """The arithmetic behind the calculator, and how numbers and operations are written."""
 
 import math
+import re
 
 OPERATIONS = {
     "+": "addition",
@@ -14,6 +15,10 @@ OPERATIONS = {
 
 # Other ways people write the same operations
 ALIASES = {"x": "*", "×": "*", "·": "*", "÷": "/", "^": "**", "−": "-", "mod": "%"}
+
+
+# Commas between groups of digits, the Western way (1,000,000) or the Indian way (10,00,000)
+GROUPED = re.compile(r"[-+]?\d{1,3}(,\d{2,3})*,\d{3}(\.\d*)?(e[-+]?\d+)?", re.IGNORECASE)
 
 
 def apply(a, b, operation):
@@ -61,7 +66,10 @@ def format_number(value):
 
 def parse_number(text):
     """Turn text into a number, or raise ValueError."""
-    number = float(text.replace(",", "").replace("−", "-"))
+    text = text.strip().replace("−", "-")
+    if "," in text and not GROUPED.fullmatch(text):
+        raise ValueError(f"Check the commas in {text}")
+    number = float(text.replace(",", ""))
     # float() also accepts the words "nan" and "inf"
     if not math.isfinite(number):
         raise ValueError(f"Not a number: {text}")
