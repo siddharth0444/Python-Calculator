@@ -200,3 +200,11 @@ def test_inverse_functions_give_degrees(text, expected):
 def test_inverse_functions_refuse_numbers_out_of_range(text):
     with pytest.raises(ValueError, match="from -1 to 1"):
         evaluate(text)
+
+
+@pytest.mark.parametrize(
+    "text, expected",
+    [("round(2.5)", 3), ("round(-2.5)", -3), ("round(2.49)", 2), ("floor(-1.5)", -2), ("ceil(1.2)", 2), ("ceil(4)", 4)],
+)
+def test_rounding(text, expected):
+    assert evaluate(text) == expected

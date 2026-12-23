@@ -58,6 +58,12 @@ def factorial(x):
     return float(math.factorial(int(x)))
 
 
+def round_to_whole(x):
+    """Round halves away from zero, as taught at school. Python's round() turns 2.5 into 2."""
+    size = abs(x)
+    return math.copysign(math.floor(size) + (size % 1 >= 0.5), x)
+
+
 FUNCTIONS = {
     "sqrt": square_root,
     "abs": abs,
@@ -69,4 +75,7 @@ FUNCTIONS = {
     "asin": inverse(math.asin),
     "acos": inverse(math.acos),
     "atan": inverse_tangent,
+    "round": round_to_whole,
+    "floor": lambda x: float(math.floor(x)),
+    "ceil": lambda x: float(math.ceil(x)),
 }
