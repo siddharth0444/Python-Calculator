@@ -61,6 +61,9 @@ def calculate(a, b, operation):
 
 def format_number(value):
     """Show 9.0 as 9, and hide rounding noise such as 0.30000000000000004."""
+    # Whole numbers are exact up to here, so show every digit
+    if abs(value) < 1e15 and value == int(value):
+        return str(int(value))
     return f"{value + 0:.12g}"  # adding 0 turns -0.0 into 0.0
 
 

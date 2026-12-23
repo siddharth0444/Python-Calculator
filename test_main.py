@@ -206,3 +206,10 @@ def test_misplaced_commas_are_refused(text):
 )
 def test_both_ways_of_grouping_digits_are_accepted(text, expected):
     assert parse_number(text) == expected
+
+
+@pytest.mark.parametrize(
+    "value, expected", [(12345678901234.0, "12345678901234"), (-1e14, "-100000000000000"), (1e20, "1e+20")]
+)
+def test_format_number_shows_every_digit_of_whole_numbers(value, expected):
+    assert format_number(value) == expected
