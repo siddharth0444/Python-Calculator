@@ -73,6 +73,8 @@ def parse_number(text):
     if "," in text and not GROUPED.fullmatch(text):
         raise ValueError(f"Check the commas in {text}")
     number = float(text.replace(",", ""))
+    if math.isinf(number) and any(character.isdigit() for character in text):
+        raise ValueError(f"{text} is too large")
     # float() also accepts the words "nan" and "inf"
     if not math.isfinite(number):
         raise ValueError(f"Not a number: {text}")

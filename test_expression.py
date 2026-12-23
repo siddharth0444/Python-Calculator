@@ -235,3 +235,8 @@ def test_a_number_can_stand_next_to_a_name():
 def test_a_function_without_a_number_is_explained():
     with pytest.raises(ValueError, match="sqrt needs a number"):
         evaluate("2 + sqrt")
+
+
+def test_a_number_that_is_too_large_is_explained():
+    with pytest.raises(ValueError, match="1e400 is too large"):
+        evaluate("1e400 + 1")
