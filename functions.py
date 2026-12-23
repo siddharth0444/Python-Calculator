@@ -9,6 +9,14 @@ def square_root(x):
     return math.sqrt(x)
 
 
+def cube_root(x):
+    root = abs(x) ** (1 / 3)
+    # 64 ** (1 / 3) is 3.9999999999999996, so use the whole number when it is the exact root
+    if round(root) ** 3 == abs(x):
+        root = round(root)
+    return math.copysign(root, x)
+
+
 def logarithm(function):
     """Return the logarithm function with a clearer message for numbers it can't take."""
 
@@ -66,6 +74,7 @@ def round_to_whole(x):
 
 FUNCTIONS = {
     "sqrt": square_root,
+    "cbrt": cube_root,
     "abs": abs,
     "log": logarithm(math.log10),
     "ln": logarithm(math.log),

@@ -208,3 +208,12 @@ def test_inverse_functions_refuse_numbers_out_of_range(text):
 )
 def test_rounding(text, expected):
     assert evaluate(text) == expected
+
+
+@pytest.mark.parametrize("text, expected", [("cbrt(64)", 4), ("cbrt(-27)", -3), ("cbrt(0)", 0), ("cbrt(1000)", 10)])
+def test_cube_roots_of_cubes_are_exact(text, expected):
+    assert evaluate(text) == expected
+
+
+def test_other_cube_roots():
+    assert evaluate("cbrt(2) ** 3") == pytest.approx(2)
