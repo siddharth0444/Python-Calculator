@@ -104,7 +104,7 @@ def test_read_operation_accepts_other_symbols(type_in, typed, operation):
     assert read_operation() == operation
 
 
-@pytest.mark.parametrize("text, expected", [("1,00,000", 100000), ("1,234.5", 1234.5), (" -7 ", -7)])
+@pytest.mark.parametrize("text, expected", [("1,00,000", 100000), ("1,234.5", 1234.5), (" -7 ", -7), ("−7", -7)])
 def test_parse_number(text, expected):
     assert parse_number(text) == expected
 

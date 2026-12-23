@@ -8,7 +8,7 @@ from functions import FUNCTIONS, factorial
 from operations import ALIASES, calculate, parse_number
 
 NUMBER = r"(?:\d[\d,]*\.?\d*|\.\d+)(?:e[+-]?\d+)?"
-TOKEN = re.compile(rf"{NUMBER}|[a-z]+|\*\*|//|[-+*/%()^×÷!]")
+TOKEN = re.compile(rf"{NUMBER}|[a-z]+|\*\*|//|[-+*/%()^×·÷−!]")
 
 CONSTANTS = {"pi": math.pi, "e": math.e}
 

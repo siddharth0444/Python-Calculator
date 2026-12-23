@@ -13,7 +13,7 @@ OPERATIONS = {
 }
 
 # Other ways people write the same operations
-ALIASES = {"x": "*", "×": "*", "÷": "/", "^": "**"}
+ALIASES = {"x": "*", "×": "*", "·": "*", "÷": "/", "^": "**", "−": "-"}
 
 
 def apply(a, b, operation):
@@ -61,7 +61,7 @@ def format_number(value):
 
 def parse_number(text):
     """Turn text into a number, or raise ValueError."""
-    number = float(text.replace(",", ""))
+    number = float(text.replace(",", "").replace("−", "-"))
     # float() also accepts the words "nan" and "inf"
     if not math.isfinite(number):
         raise ValueError(f"Not a number: {text}")
