@@ -13,7 +13,7 @@ OPERATIONS = {
 }
 
 # Other ways people write the same operations
-ALIASES = {"x": "*", "×": "*", "·": "*", "÷": "/", "^": "**", "−": "-"}
+ALIASES = {"x": "*", "×": "*", "·": "*", "÷": "/", "^": "**", "−": "-", "mod": "%"}
 
 
 def apply(a, b, operation):

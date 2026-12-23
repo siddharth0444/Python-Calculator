@@ -75,7 +75,7 @@ def test_powers_come_before_everything_but_brackets(text, expected):
 
 @pytest.mark.parametrize(
     "text, expected",
-    [("2x3", 6), ("2 X 3", 6), ("2 × 3", 6), ("9 ÷ 2", 4.5), ("2 ^ 3", 8), ("2 · 3", 6), ("5 − 2", 3)],
+    [("2x3", 6), ("2 X 3", 6), ("2 × 3", 6), ("9 ÷ 2", 4.5), ("2 ^ 3", 8), ("2 · 3", 6), ("5 − 2", 3), ("7 mod 4", 3)],
 )
 def test_other_symbols_work_inside_a_calculation(text, expected):
     assert evaluate(text) == expected
