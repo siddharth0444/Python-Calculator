@@ -230,3 +230,8 @@ def test_the_multiplication_sign_can_be_left_out(text, expected):
 def test_a_number_can_stand_next_to_a_name():
     assert evaluate("2pi") == pytest.approx(6.283185307)
     assert evaluate("3ans", 5) == 15
+
+
+def test_a_function_without_a_number_is_explained():
+    with pytest.raises(ValueError, match="sqrt needs a number"):
+        evaluate("2 + sqrt")

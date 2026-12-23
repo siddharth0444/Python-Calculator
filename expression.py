@@ -109,6 +109,8 @@ class Parser:
         if token in CONSTANTS:
             return CONSTANTS[token]
         if token in FUNCTIONS:
+            if self.peek() is None:
+                raise ValueError(f"{token} needs a number, such as {token}(1)")
             return FUNCTIONS[token](self.value())
         if token.isalpha():
             close = difflib.get_close_matches(token, [*CONSTANTS, *FUNCTIONS], n=1)
