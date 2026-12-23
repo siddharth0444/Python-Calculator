@@ -187,3 +187,16 @@ def test_is_calculation(text):
 @pytest.mark.parametrize("text", ["5", "-5", "1,000", "ans", "abc", "", "$5", "nan"])
 def test_numbers_and_typos_are_not_calculations(text):
     assert not is_calculation(text)
+
+
+@pytest.mark.parametrize(
+    "text, expected", [("asin(0.5)", 30), ("acos(0)", 90), ("atan(-1)", -45), ("asin(sin(20))", 20)]
+)
+def test_inverse_functions_give_degrees(text, expected):
+    assert evaluate(text) == pytest.approx(expected)
+
+
+@pytest.mark.parametrize("text", ["asin(2)", "acos(-1.5)"])
+def test_inverse_functions_refuse_numbers_out_of_range(text):
+    with pytest.raises(ValueError, match="from -1 to 1"):
+        evaluate(text)

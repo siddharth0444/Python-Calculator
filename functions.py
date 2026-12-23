@@ -35,6 +35,21 @@ def tangent(degrees):
     return sine(degrees) / cosine(degrees)
 
 
+def inverse(function):
+    """Return the inverse sine or cosine function, giving its angle in degrees."""
+
+    def checked(x):
+        if not -1 <= x <= 1:
+            raise ValueError("Only numbers from -1 to 1 have an inverse sine or cosine")
+        return round(math.degrees(function(x)), 12)
+
+    return checked
+
+
+def inverse_tangent(x):
+    return round(math.degrees(math.atan(x)), 12)
+
+
 def factorial(x):
     if x < 0 or x != int(x):
         raise ValueError("Only whole numbers from 0 up have a factorial")
@@ -51,4 +66,7 @@ FUNCTIONS = {
     "sin": sine,
     "cos": cosine,
     "tan": tangent,
+    "asin": inverse(math.asin),
+    "acos": inverse(math.acos),
+    "atan": inverse_tangent,
 }
