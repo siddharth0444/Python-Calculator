@@ -213,3 +213,9 @@ def test_both_ways_of_grouping_digits_are_accepted(text, expected):
 )
 def test_format_number_shows_every_digit_of_whole_numbers(value, expected):
     assert format_number(value) == expected
+
+
+@pytest.mark.parametrize("answers", [("q",), ("1", " Q "), ("1", "2", "q")])
+def test_q_quits_at_any_prompt(type_in, answers):
+    type_in(*answers)
+    main()

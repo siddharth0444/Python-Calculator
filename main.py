@@ -5,6 +5,18 @@ from functions import FUNCTIONS
 from operations import OPERATIONS, calculate, format_number, parse_number, parse_operation
 
 
+class Quit(Exception):
+    """The user typed q instead of answering."""
+
+
+def ask(prompt):
+    """Return what the user types, or raise Quit if that is q."""
+    text = input(prompt)
+    if text.strip().lower() == "q":
+        raise Quit
+    return text
+
+
 def understand_number(text, previous=None):
     """Return the number a reply stands for, or None after explaining the problem."""
     if text.strip().lower() == "ans":
@@ -20,7 +32,7 @@ def understand_number(text, previous=None):
 
 def read_number(prompt, previous=None):
     """Ask until the user types a number, or ans for the previous result."""
-    while (number := understand_number(input(prompt), previous)) is None:
+    while (number := understand_number(ask(prompt), previous)) is None:
         pass
     return number
 
@@ -28,7 +40,7 @@ def read_number(prompt, previous=None):
 def read_operation():
     """Ask until the user types one of the operations in the menu."""
     while True:
-        operation = parse_operation(input("Enter operation: "))
+        operation = parse_operation(ask("Enter operation: "))
         if operation in OPERATIONS:
             return operation
         print(f"Please enter one of: {'  '.join(OPERATIONS)}")
@@ -55,7 +67,7 @@ def run_calculation(previous=None, history=None):
     A finished calculation is also added to the history list, if there is one.
     """
     while True:
-        text = input("Enter first number, or a whole calculation: ")
+        text = ask("Enter first number, or a whole calculation: ")
         if text.strip().lower() == "help":
             print(HELP)
             continue
@@ -88,6 +100,7 @@ HELP = f"""Type a number, or a whole calculation such as 2 * (3 + 4).
 Operations: {"  ".join(OPERATIONS)}  !
 Functions:  {"  ".join(FUNCTIONS)}  (angles are in degrees)
 Constants:  {"  ".join(CONSTANTS)}
+q quits at any prompt.
 ans is the previous result."""
 
 
@@ -124,10 +137,13 @@ def read_next(history):
 def main():
     result = None
     history = []
-    while True:
-        result = run_calculation(result, history)
-        if not read_next(history):
-            break
+    try:
+        while True:
+            result = run_calculation(result, history)
+            if not read_next(history):
+                break
+    except Quit:
+        pass
 
 
 if __name__ == "__main__":
