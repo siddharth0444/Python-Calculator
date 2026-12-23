@@ -219,3 +219,9 @@ def test_format_number_shows_every_digit_of_whole_numbers(value, expected):
 def test_q_quits_at_any_prompt(type_in, answers):
     type_in(*answers)
     main()
+
+
+def test_the_history_works_at_the_first_prompt(type_in, capsys):
+    type_in("1 + 2", "", "h", "c", "h", "q")
+    main()
+    assert capsys.readouterr().out.endswith("1 + 2 = 3\nHistory cleared\nNo calculations yet\n")

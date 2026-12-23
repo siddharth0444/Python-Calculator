@@ -71,6 +71,8 @@ def run_calculation(previous=None, history=None):
         if text.strip().lower() == "help":
             print(HELP)
             continue
+        if history is not None and use_history(text.strip().lower(), history):
+            continue
         if is_calculation(text):
             return run_expression(text.strip(), previous, history)
         a = understand_number(text, previous)
@@ -100,6 +102,7 @@ HELP = f"""Type a number, or a whole calculation such as 2 * (3 + 4).
 Operations: {"  ".join(OPERATIONS)}  !
 Functions:  {"  ".join(FUNCTIONS)}  (angles are in degrees)
 Constants:  {"  ".join(CONSTANTS)}
+h lists the calculations so far and c clears them.
 q quits at any prompt.
 ans is the previous result."""
 
@@ -119,18 +122,25 @@ def calculate_once(arguments):
     return format_number(calculate(parse_number(a), parse_number(b), parse_operation(operation)))
 
 
+def use_history(choice, history):
+    """Show the history for h, or clear it for c. Return whether the choice was one of these."""
+    if choice == "h":
+        print("\n".join(history) or "No calculations yet")
+    elif choice == "c":
+        history.clear()
+        print("History cleared")
+    else:
+        return False
+    return True
+
+
 def read_next(history):
     """Ask what to do after a calculation. Return whether to do another one."""
     while True:
         choice = input("Press Enter to calculate again, h for history, c to clear it, or q to quit: ").strip().lower()
         if choice == "q":
             return False
-        if choice == "h":
-            print("\n".join(history) or "No calculations yet")
-        elif choice == "c":
-            history.clear()
-            print("History cleared")
-        else:
+        if not use_history(choice, history):
             return True
 
 
